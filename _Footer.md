@@ -1,0 +1,1 @@
+**WoeUSB-GUI Flasher** (`org.woeusb.WoeUsbGui`) — Licenciado sob / Licensed under [GPL-3.0-or-later](https://github.com/castrocristiano/woeusb-gui-flasher/blob/main/LICENSE) · Metadados AppStream sob `CC0-1.0` · [Repositório no GitHub](https://github.com/castrocristiano/woeusb-gui-flasher)
