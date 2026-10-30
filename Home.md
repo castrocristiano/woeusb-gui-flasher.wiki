@@ -17,7 +17,7 @@ O **WoeUSB-GUI** é uma aplicação desktop para Linux construída com **Python 
 - 🚀 **[Instalação e Uso](Installation-and-Usage)** — Como compilar e rodar via Flatpak, executar a partir do código-fonte por distribuição, passo a passo de gravação e solução de problemas.
 - 🛡️ **[Arquitetura e Segurança](Architecture-and-Safety)** — Como funcionam os filtros de proteção de discos, prevenção de colisão no mesmo disco físico, extração em espaço de usuário (`7z`), divisão automática de `install.wim` (`wimlib-imagex`) e internacionalização (i18n).
 - 📦 **[Flatpak e Flathub](Flatpak-and-Flathub)** — Permissões do sandbox Flatpak, módulos empacotados, validação AppStream, conformidade com a Política de IA Generativa do Flathub e checklist de submissão.
-- 🤝 **[Desenvolvimento e Contribuição](Development-and-Contributing)** — Configuração do ambiente com `uv`, testes headless (`pytest`), lint (`ruff`), SonarQube local, CI/CD e Spec-Driven Development (`specs/`).
+- 🤝 **[Desenvolvimento e Contribuição](Development-and-Contributing)** — Configuração do ambiente com `venv`/`pip` (ou `uv`), testes headless (`pytest`), lint (`ruff`), SonarQube local, CI/CD e Spec-Driven Development (`specs/`).
 
 ### ✨ Destaques
 
@@ -36,7 +36,7 @@ O **WoeUSB-GUI** é uma aplicação desktop para Linux construída com **Python 
 - 🚀 **[Installation and Usage](Installation-and-Usage)** — Building & running the Flatpak locally, running from source per distro, step-by-step flashing guide, and troubleshooting.
 - 🛡️ **[Architecture and Safety](Architecture-and-Safety)** — Deep dive into drive safety filters, same-disk physical collision prevention, user-space extraction (`7z`), automatic `install.wim` splitting (`wimlib-imagex`), and internationalization (i18n).
 - 📦 **[Flatpak and Flathub](Flatpak-and-Flathub)** — Sandbox permissions, manifest modules, AppStream metadata validation, Flathub Generative AI Policy compliance, and submission checklist.
-- 🤝 **[Development and Contributing](Development-and-Contributing)** — Setting up with `uv`, headless testing (`pytest`), linting (`ruff`), local SonarQube, CI/CD workflows, and Spec-Driven Development (`specs/`).
+- 🤝 **[Development and Contributing](Development-and-Contributing)** — Setting up with `venv`/`pip` (or `uv`), headless testing (`pytest`), linting (`ruff`), local SonarQube, CI/CD workflows, and Spec-Driven Development (`specs/`).
 
 ### ✨ Key Highlights
 

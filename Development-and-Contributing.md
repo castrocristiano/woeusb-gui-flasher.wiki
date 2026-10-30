@@ -24,22 +24,37 @@ O projeto utiliza **Spec-Driven Development (SDD)**. Cada feature possui sua esp
 | `specs/002-device-safety-filters/` | Filtro de discos grandes (`> 64 GiB`) ativo por padrão e detecção preventiva de colisão no mesmo disco físico. |
 | `specs/003-internationalization/` | Internacionalização baseada em arquivos de texto puro (`locales/*.lang`), detecção automática do idioma do sistema e fallback para inglês. |
 
-### 3. Executando Testes, Lint e Validações
+### 3. Preparando o Ambiente Python, Testes, Lint e Validações
+
+#### Com `venv` + `pip` (Padrão)
 
 ```bash
-# Sincronizar dependências de desenvolvimento
-uv sync
+# Criar e ativar o ambiente virtual
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Instalar o pacote em modo editável e dependências de desenvolvimento
+pip install -e . --group dev
 
 # Lint e formatação com Ruff (mesma configuração do CI)
-uv run ruff check .
-uv run ruff format --check .
+ruff check .
+ruff format --check .
 
 # Executar suíte de testes em modo headless com cobertura
-QT_QPA_PLATFORM=offscreen uv run pytest -v --cov=src --cov-report=xml:coverage.xml
+QT_QPA_PLATFORM=offscreen pytest -v --cov=src --cov-report=xml:coverage.xml
 
 # Validar arquivo Desktop e metadados AppStream
 desktop-file-validate assets/org.woeusb.WoeUsbGui.desktop
 appstreamcli validate --no-net --pedantic assets/org.woeusb.WoeUsbGui.metainfo.xml
+```
+
+#### Alternativa com `uv`
+
+```bash
+uv sync
+uv run ruff check .
+uv run ruff format --check .
+QT_QPA_PLATFORM=offscreen uv run pytest -v --cov=src --cov-report=xml:coverage.xml
 ```
 
 ### 4. Análise Local com SonarQube (Opcional)
@@ -90,22 +105,37 @@ New features follow **Spec-Driven Development (SDD)** under `specs/NNN-feature-n
 | `specs/002-device-safety-filters/` | Default-enabled large-drive filter (`> 64 GiB`) and same-disk physical collision detection. |
 | `specs/003-internationalization/` | Plain-text translation catalogs (`locales/*.lang`), OS language priority resolution, and English fallback. |
 
-### 3. Running Tests, Linter, and Metadata Checks
+### 3. Preparing the Python Environment, Tests, Linter, and Metadata Checks
+
+#### Using Standard `venv` + `pip`
 
 ```bash
-# Install dependencies
-uv sync
+# Create and activate the virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Install the package in editable mode along with dev dependencies
+pip install -e . --group dev
 
 # Lint and format check (same as CI)
-uv run ruff check .
-uv run ruff format --check .
+ruff check .
+ruff format --check .
 
 # Headless test suite with coverage
-QT_QPA_PLATFORM=offscreen uv run pytest -v --cov=src --cov-report=xml:coverage.xml
+QT_QPA_PLATFORM=offscreen pytest -v --cov=src --cov-report=xml:coverage.xml
 
 # Desktop entry and AppStream validation
 desktop-file-validate assets/org.woeusb.WoeUsbGui.desktop
 appstreamcli validate --no-net --pedantic assets/org.woeusb.WoeUsbGui.metainfo.xml
+```
+
+#### Alternative Using `uv`
+
+```bash
+uv sync
+uv run ruff check .
+uv run ruff format --check .
+QT_QPA_PLATFORM=offscreen uv run pytest -v --cov=src --cov-report=xml:coverage.xml
 ```
 
 ### 4. Local SonarQube Analysis (Optional)

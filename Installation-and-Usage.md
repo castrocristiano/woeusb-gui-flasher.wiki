@@ -33,18 +33,37 @@ flatpak run org.woeusb.WoeUsbGui
 
 - **Arch Linux / BigLinux / Manjaro**:
   ```bash
-  sudo pacman -S python uv p7zip wimlib dosfstools udisks2
+  sudo pacman -S python p7zip wimlib dosfstools udisks2
   ```
 - **Fedora**:
   ```bash
-  sudo dnf install python3 uv p7zip p7zip-plugins wimlib-utils dosfstools udisks2
+  sudo dnf install python3 p7zip p7zip-plugins wimlib-utils dosfstools udisks2
   ```
 - **Ubuntu / Debian / Linux Mint / Pop!_OS**:
   ```bash
-  sudo apt install python3 p7zip-full wimtools dosfstools udisks2
+  sudo apt install python3 python3-venv python3-pip p7zip-full wimtools dosfstools udisks2
   ```
 
-#### Clonando e Executando
+#### Clonando e Preparando o Ambiente Python
+
+##### Opção A: `venv` padrão do Python + `pip`
+
+```bash
+git clone https://github.com/castrocristiano/woeusb-gui-flasher.git
+cd woeusb-gui-flasher
+
+# 1. Criar e ativar o ambiente virtual
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 2. Instalar o projeto em modo editável e as dependências de desenvolvimento
+pip install -e . --group dev
+
+# 3. Executar a aplicação
+woeusb-gui               # ou: ./run.sh
+```
+
+##### Opção B: Usando `uv`
 
 ```bash
 git clone https://github.com/castrocristiano/woeusb-gui-flasher.git
@@ -99,18 +118,37 @@ flatpak run org.woeusb.WoeUsbGui
 
 - **Arch Linux / BigLinux / Manjaro**:
   ```bash
-  sudo pacman -S python uv p7zip wimlib dosfstools udisks2
+  sudo pacman -S python p7zip wimlib dosfstools udisks2
   ```
 - **Fedora**:
   ```bash
-  sudo dnf install python3 uv p7zip p7zip-plugins wimlib-utils dosfstools udisks2
+  sudo dnf install python3 p7zip p7zip-plugins wimlib-utils dosfstools udisks2
   ```
 - **Ubuntu / Debian / Linux Mint / Pop!_OS**:
   ```bash
-  sudo apt install python3 p7zip-full wimtools dosfstools udisks2
+  sudo apt install python3 python3-venv python3-pip p7zip-full wimtools dosfstools udisks2
   ```
 
-#### Clone and Run
+#### Clone and Prepare the Python Environment
+
+##### Option A: Standard Python `venv` + `pip`
+
+```bash
+git clone https://github.com/castrocristiano/woeusb-gui-flasher.git
+cd woeusb-gui-flasher
+
+# 1. Create and activate the virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 2. Install the project in editable mode along with development dependencies
+pip install -e . --group dev
+
+# 3. Run the application
+woeusb-gui               # or: ./run.sh
+```
+
+##### Option B: Using `uv`
 
 ```bash
 git clone https://github.com/castrocristiano/woeusb-gui-flasher.git
